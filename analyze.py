@@ -4,7 +4,9 @@ summary tables used in the paper.
 
 Reads:   results_high-performance-*.csv, results_battery-saver-*.csv
 Writes:  summary_by_size.csv, summary_regions.csv,
-         fig1_cost_per_kib.png, fig2_total_time.png, fig3_slowdown.png
+         fig1_cost_per_kib.png  (Fig. 1 in the paper)
+         fig2_slowdown.png      (Fig. 2 in the paper)
+         extra_total_time.png   (extra figure, not in the paper)
 """
 import csv
 import glob
@@ -109,7 +111,7 @@ for m, label in MODES.items():
 cache_lines(ax)
 ax.set_ylabel("Time per KiB per pass (ns)")
 ax.set_ylim(bottom=0)
-ax.set_title("Fig. 1  Cost per KiB of memory (mean of 3 runs, error bar = SD)")
+ax.set_title("Cost per KiB of memory (mean of 3 runs, error bar = SD)")
 ax.legend(loc="lower right")
 plt.tight_layout()
 plt.savefig("fig1_cost_per_kib.png", dpi=200)
@@ -120,10 +122,10 @@ for m, label in MODES.items():
 cache_lines(ax)
 ax.set_yscale("log")
 ax.set_ylabel("Median time per hash (ms, log scale)")
-ax.set_title("Fig. 2  Total hashing time (t = 3, p = 1)")
+ax.set_title("Total hashing time (t = 3, p = 1), not used in the paper")
 ax.legend(loc="lower right")
 plt.tight_layout()
-plt.savefig("fig2_total_time.png", dpi=200)
+plt.savefig("extra_total_time.png", dpi=200)
 
 fig, ax = plt.subplots(figsize=(8, 5))
 ratio = [b / h for b, h in zip(series("battery-saver", "ns_per_kib_mean"),
@@ -132,9 +134,10 @@ ax.plot(sizes, ratio, marker="o", color="black")
 cache_lines(ax)
 ax.axhline(1, color="gray", linewidth=1)
 ax.set_ylabel("Energy saver time / Best performance time")
-ax.set_ylim(bottom=0)
-ax.set_title("Fig. 3  How much slower Energy saver is, by memory size")
+ax.set_ylim(0, max(ratio) * 1.15)  # leave room above the data for the cache labels
+ax.set_title("How much slower Energy saver is, by memory size")
 plt.tight_layout()
-plt.savefig("fig3_slowdown.png", dpi=200)
+plt.savefig("fig2_slowdown.png", dpi=200)
 
-print("\nSaved summary_by_size.csv, summary_regions.csv, fig1-3 PNGs")
+print("\nSaved summary_by_size.csv, summary_regions.csv, "
+      "fig1_cost_per_kib.png, fig2_slowdown.png, extra_total_time.png")

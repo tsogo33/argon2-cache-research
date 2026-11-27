@@ -1,11 +1,17 @@
 """
 Argon2 memory-cost vs CPU-cache benchmark.
 
-Usage:
-    python argon2_bench.py --label high-performance
-    python argon2_bench.py --label battery-saver
+Usage (one run per command; number the runs):
+    python argon2_bench.py --label high-performance-1
+    python argon2_bench.py --label battery-saver-1
 
-Each run writes results_<label>.csv. Run plot_results.py afterwards.
+Each run writes results_<label>.csv (summary per memory size) and
+raw/raw_<label>.csv (every single timing). Run analyze.py afterwards; it reads
+results_high-performance-*.csv and results_battery-saver-*.csv.
+
+Note on the CSV column "energy_saver_on": it is Windows' battery-saver flag
+(SystemStatusFlag from GetSystemPowerStatus). It does not detect Energy saver
+while the laptop is plugged in. Use "effective_power_mode" instead.
 """
 import argparse
 import csv

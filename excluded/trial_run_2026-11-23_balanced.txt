@@ -1,0 +1,61 @@
+TRIAL RUN (NOT PART OF THE RESULTS)
+
+What:  first test of an early version of argon2_bench.py, run on 2026-11-23,
+       label "test-balanced", Windows power mode Balanced, charger connected.
+Why:   only to check that the script works. The early version did not yet save
+       raw timings or detect the effective power mode.
+Note:  its CSV file was deleted before the real runs (as planned). To keep the
+       record complete, below is (1) the program's printed output and (2) the
+       full-precision values printed from that CSV before it was deleted, both
+       copied unchanged from the session log.
+
+(1) Printed output of the run
+-----------------------------
+CPU: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+Label: test-balanced | Windows scheme: Balanced | On AC power: yes
+Argon2id, t=3, p=1
+
+    memory  median ms  stdev ms  ns/KiB/pass  cache level
+---------------------------------------------------------
+     16 KiB      0.089     0.013       1844.8  fits in L2
+     32 KiB      0.132     0.003       1380.2  fits in L2
+     64 KiB      0.220     0.040       1144.8  fits in L2
+    128 KiB      0.395     0.021       1029.3  fits in L2
+    256 KiB      0.754     0.021        982.0  fits in L2
+    384 KiB      1.287     0.016       1116.9  fits in L2
+    512 KiB      1.717     0.089       1118.1  fits in L2
+    768 KiB      2.511     0.044       1090.0  fits in L3
+   1024 KiB      3.385     0.053       1101.9  fits in L3
+   2048 KiB      6.734     0.167       1096.1  fits in L3
+   4096 KiB     13.010     0.338       1058.7  fits in L3
+   8192 KiB     27.503     0.744       1119.1  fits in L3
+  12288 KiB     45.691     3.998       1239.4  fits in L3
+  16384 KiB     65.421     4.673       1331.0  fits in L3
+  24576 KiB     84.813     2.328       1150.4  spills to RAM
+  32768 KiB    125.327     6.034       1274.9  spills to RAM
+  65536 KiB    276.938    14.410       1408.6  spills to RAM
+ 131072 KiB    559.992    24.777       1424.1  spills to RAM
+ 262144 KiB   1190.822   120.998       1514.2  spills to RAM
+
+(2) Full-precision values from results_test-balanced.csv
+---------------------------------------------------------
+memory_kib median_s               ns_per_kib_per_pass power_scheme on_ac_power
+16         8.85500012373086e-05   1844.7916924439294  Balanced     yes
+32         0.00013249999756226316 1380.2083079402412  Balanced     yes
+64         0.00021980000019539148 1144.7916676843306  Balanced     yes
+128        0.00039524999738205224 1029.2968681824277  Balanced     yes
+256        0.0007541499981016386  981.9661433615087   Balanced     yes
+384        0.0012867000004916918  1116.9270837601491  Balanced     yes
+512        0.001717400002235081   1118.0989597884643  Balanced     yes
+768        0.0025113999981840607  1090.017360322943   Balanced     yes
+1024       0.0033849999999802094  1101.888020826891   Balanced     yes
+2048       0.006734499998856336   1096.1100258555234  Balanced     yes
+4096       0.013009850001253653   1058.7443034874393  Balanced     yes
+8192       0.027503199999046046   1119.1080728778502  Balanced     yes
+12288      0.04569080000510439    1239.442274444021   Balanced     yes
+16384      0.06542079999780981    1330.989583288774   Balanced     yes
+24576      0.08481309999478981    1150.3512911619712  Balanced     yes
+32768      0.12532710000232328    1274.893188500196   Balanced     yes
+65536      0.2769380000027013     1408.579508477281   Balanced     yes
+131072     0.5599921000030008     1424.1335551020327  Balanced     yes
+262144     1.1908223999998881     1514.208984374858   Balanced     yes
