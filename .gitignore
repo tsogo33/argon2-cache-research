@@ -1,3 +1,10 @@
 # personal study notes, not part of the reproducibility package
 LEARN_THIS.md
 __pycache__/
+
+# the paper contains the author's student ID; it is submitted through the course
+# platform and is deliberately not published in this repository
+paper/
+
+# local backup of the repository history (not for publishing)
+_backup_before_id_removal.bundle

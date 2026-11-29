@@ -3,7 +3,8 @@
 Reproducibility package for the paper *"Does Argon2 Slow Down When Its Memory
 No Longer Fits in the CPU Cache? A Measurement on a Ryzen 7 5800H Laptop under
 Two Windows Power Modes"*, by Tsogtpurev Ganbaatar.
-Architecture of Computers, Vistula University, 2026/27.
+Architecture of Computers, Vistula University, 2026/27. The paper itself is
+submitted through the course platform and is not part of this repository.
 
 ## Research questions
 
@@ -41,7 +42,6 @@ Architecture of Computers, Vistula University, 2026/27.
 | `extra_total_time.png` | Extra figure (total time per hash), not in the paper. |
 | `excluded/results_high-performance-1.csv`, `excluded/raw/` | Best performance run 1, excluded because its real power mode could not be confirmed. It was made before the effective-mode check was added to the script (paper, Section 3.4). Kept for transparency. |
 | `excluded/trial_run_2026-11-23_balanced.txt` | Printed output of a trial run of an early script version (Balanced mode), used only to test the script. |
-| `paper/` | Paper source (HTML) and the submitted PDF. |
 
 ### Columns in `results_*.csv`
 
