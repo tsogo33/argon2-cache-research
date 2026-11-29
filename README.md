@@ -30,6 +30,8 @@ Architecture of Computers, Vistula University, 2026/27.
 |---|---|
 | `argon2_bench.py` | Benchmark. Argon2id, t=3, p=1, 19 memory sizes from 16 KiB to 256 MiB. Records the power source, power mode and the effective power mode Windows applies. |
 | `analyze.py` | Combines the 3 runs per mode and writes the summary tables and figures. |
+| `check_data.py` | Simple check: recomputes every value in the result and summary files from the raw timings and prints the conditions of each run. |
+| `SOURCES.md` | Evidence trail: for every reference, the source type and the exact claim it supports. |
 | `results_high-performance-{2,3,4}.csv` | Summary per size for the Best performance runs. |
 | `results_battery-saver-{1,2,3}.csv` | Summary per size for the Energy saver runs. |
 | `raw/raw_*.csv` | Every single timing measurement (seconds). |
@@ -57,6 +59,18 @@ Architecture of Computers, Vistula University, 2026/27.
 - `started_at`, `battery_percent`, `on_ac_power`, `python`, `argon2_cffi`, `windows`: run conditions.
 
 ## How to reproduce
+
+Input data: none is needed. The benchmark hashes a fixed dummy password and salt
+defined at the top of `argon2_bench.py` (no real passwords or personal data).
+
+To check the published data without running anything new:
+
+```
+python check_data.py
+python analyze.py
+```
+
+To repeat the experiment:
 
 ```
 pip install -r requirements.txt
